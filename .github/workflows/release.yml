@@ -67,7 +67,7 @@ jobs:
       - name: Build production Android and TV APKs
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleProdRelease :tv:assembleProdRelease --max-workers=2
+          ./gradlew :app:assembleProdRelease :tv:assembleProdRelease --max-workers=1 -Pkotlin.compiler.execution.strategy=in-process
       - name: Verify production identity and signature
         run: |
           apk=$(find app/build/outputs/apk/prod/release -name '*universal*.apk' -print -quit)
